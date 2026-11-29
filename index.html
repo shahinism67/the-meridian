@@ -5,253 +5,469 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>The Meridian — By Shahin Banu</title>
+    <title>The Meridian — An Independent Journal</title>
 
-    <meta name="description"
-    content="A personal collection of essays, thoughts and observations on philosophy, psychology and life.">
+    <meta name="description" content="An independent literary journal exploring identity, philosophy, society and the human experience.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=EB+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css">
+<style>
+:root {
+    --background: #f7f5ef;
+    --black: #242320;
+    --grey: #77736b;
+    --burgundy: #824b40;
+    --border: #dedbd2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--black);
+    font-family: 'DM Sans', sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* NAVIGATION */
+
+header {
+    padding: 27px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    gap: 35px;
+}
+
+nav a {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+nav a:hover {
+    color: var(--burgundy);
+}
+
+/* HERO */
+
+.hero {
+    text-align: center;
+    padding: 110px 8% 100px;
+}
+
+.eyebrow {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: var(--burgundy);
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(55px, 8vw, 105px);
+    line-height: 1.08;
+    letter-spacing: -3px;
+}
+
+.hero h1 em {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+}
+
+.hero p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    color: var(--grey);
+    max-width: 510px;
+    line-height: 1.5;
+    margin: 30px auto 0;
+}
+
+.hero-line {
+    width: 45px;
+    height: 1px;
+    background: var(--burgundy);
+    margin: 40px auto 0;
+}
+
+/* SECTION HEADINGS */
+
+.section {
+    padding: 75px 8%;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 20px;
+    margin-bottom: 40px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 30px;
+}
+
+.section-heading span {
+    color: var(--grey);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* FEATURED ESSAY */
+
+.featured-card {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    background: #eeebe3;
+}
+
+.featured-image {
+    min-height: 480px;
+    background-image: url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85');
+    background-size: cover;
+    background-position: center;
+}
+
+.featured-content {
+    padding: 65px 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.category {
+    color: var(--burgundy);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.featured-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(37px, 4vw, 55px);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.featured-content p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    line-height: 1.55;
+    color: var(--grey);
+    margin-bottom: 35px;
+}
+
+.read-more {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--black);
+    transition: 0.3s;
+}
+
+.read-more:hover {
+    color: var(--burgundy);
+    border-color: var(--burgundy);
+    letter-spacing: 3px;
+}
+
+/* ABOUT */
+
+.about {
+    background: #eeebe3;
+    text-align: center;
+    padding: 100px 15%;
+}
+
+.about h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 45px;
+    font-weight: 400;
+    margin-bottom: 30px;
+}
+
+.about p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    line-height: 1.7;
+    color: var(--grey);
+    max-width: 720px;
+    margin: auto;
+}
+
+/* CLOSING */
+
+.closing {
+    padding: 90px 8%;
+    text-align: center;
+}
+
+.closing h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    font-weight: 400;
+}
+
+.closing p {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--grey);
+    font-size: 21px;
+    margin-top: 15px;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--grey);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--black);
+}
+
+/* MOBILE */
+
+@media(max-width: 750px) {
+
+    header {
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    nav {
+        gap: 20px;
+    }
+
+    .hero {
+        padding: 80px 6%;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .section {
+        padding: 55px 6%;
+    }
+
+    .featured-card {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-image {
+        min-height: 300px;
+    }
+
+    .featured-content {
+        padding: 40px 28px;
+    }
+
+    .about {
+        padding: 75px 8%;
+    }
+
+    .about h2 {
+        font-size: 36px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<header class="site-header">
+<!-- HEADER -->
 
-    <div class="top-line">
-        <span>A PERSONAL JOURNAL</span>
-        <span>EST. 29/11/2026</span>
-    </div>
+<header>
 
-    <div class="masthead">
-        <a href="index.html" class="site-title">The Meridian</a>
-        <p>Thoughts, observations & essays.</p>
-    </div>
+    <a href="index.html" class="logo">THE MERIDIAN.</a>
 
-    <nav class="main-nav">
-        <a href="#home">HOME</a>
-        <a href="#writings">WRITINGS</a>
-        <a href="#about">ABOUT</a>
-        <a href="#contact">CONTACT</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="#essays">Essays</a>
+        <a href="#about">About</a>
     </nav>
 
 </header>
 
 
-<main id="home">
+<!-- HERO -->
 
-    <!-- INTRODUCTION -->
+<section class="hero">
 
-    <section class="introduction">
+    <div class="eyebrow">
+        An Independent Literary Journal
+    </div>
 
-        <p class="eyebrow">welcome to meridian :)</p>
+    <h1>
+        A world of<br>
+        <em>thought and perspective.</em>
+    </h1>
 
-        <h1>
-            A little space<br>
-            <em>to think.</em>
-        </h1>
+    <p>
+        Essays, reflections and observations on identity,
+        society, philosophy and the human experience.
+    </p>
 
-        <p class="intro-text">
-            A collection of thoughts, personal reflections,
-            observations and questions about the world
-            and everything in between.
-        </p>
+    <div class="hero-line"></div>
 
-    </section>
+</section>
 
 
-    <!-- FEATURED ESSAY -->
+<!-- ESSAYS -->
 
-    <section class="featured-section">
+<section class="section" id="essays">
 
-        <div class="section-label">
-            <span>01 — THE FEATURED ESSAY</span>
-            <span>SELECTED WRITING</span>
-        </div>
+    <div class="section-heading">
 
-        <div class="featured-grid">
+        <h2>Selected Writing</h2>
 
-            <div class="featured-image">
-                <img
-                src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=1200"
-                alt="Notebook and writing desk">
+        <span>VOL. 01 — ESSAYS</span>
+
+    </div>
+
+
+    <article class="featured-card">
+
+        <div class="featured-image"></div>
+
+        <div class="featured-content">
+
+            <div class="category">
+                Identity · Philosophy
             </div>
 
-            <div class="featured-content">
+            <h3>On Becoming Oneself</h3>
 
-                <p class="category">PHILOSOPHY · REFLECTIONS</p>
+            <p>
+                How much of who we are is truly our own?
+                An exploration of identity, social conditioning
+                and the difficult process of becoming an individual.
+            </p>
 
-         <h2>
-    Are we actually thinking,
-    or just repeating what we've been told?
-</h2>
+            <!-- LINK TO YOUR ESSAY -->
 
-<p>
-    An exploration of intellectual independence,
-    inherited opinions and the uncomfortable
-    business of thinking for oneself.
-</p>
-
-<span class="reading-time">
-    THE HUMAN CONDITION · 7 MIN READ
-</span>
-
-<a href="becoming-oneself.html"
-class="read-link">READ THE ESSAY ↗</a>
-
-
-    <!-- RECENT WRITINGS -->
-
-    <section class="writings-section" id="writings">
-
-        <div class="section-label">
-            <span>02 — THE JOURNAL</span>
-            <span>RECENT WRITINGS</span>
-        </div>
-
-        <div class="writing-grid">
-
-            <article class="writing-card">
-
-                <a href="articles/loneliness.html">
-                    <img
-                    src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=900"
-                    alt="Quiet landscape at sunrise">
-                </a>
-
-                <p class="category">PERSONAL REFLECTIONS</p>
-
-                <h3>
-                    on loneliness, independence
-                    and being understood.
-                </h3>
-
-                <p>
-                    thoughts on solitude, connection
-                    and learning to exist comfortably
-                    in your own company.
-                </p>
-
-                <a href="articles/loneliness.html"
-                class="read-link">READ MORE ↗</a>
-
-            </article>
-
-
-            <article class="writing-card">
-
-                <a href="articles/philosophy.html">
-                    <img
-                    src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=900"
-                    alt="A traditional library">
-                </a>
-
-                <p class="category">PHILOSOPHY</p>
-
-                <h3>
-                    the questions we never
-                    stop asking.
-                </h3>
-
-                <p>
-                    on existence, meaning, uncertainty
-                    and our endless search for answers.
-                </p>
-
-                <a href="articles/philosophy.html"
-                class="read-link">READ MORE ↗</a>
-
-            </article>
-
-
-            <article class="writing-card">
-
-                <a href="articles/ordinary.html">
-                    <img
-                    src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900"
-                    alt="A quiet forest">
-                </a>
-
-                <p class="category">OBSERVATIONS</p>
-
-                <h3>
-                    the strange desire
-                    to be extraordinary.
-                </h3>
-
-                <p>
-                    reflections on ambition, identity
-                    and our relationship with success.
-                </p>
-
-                <a href="articles/ordinary.html"
-                class="read-link">READ MORE ↗</a>
-
-            </article>
+            <a
+                href="essays/becoming-oneself.html"
+                class="read-more"
+            >
+                Read the essay →
+            </a>
 
         </div>
 
-    </section>
+    </article>
+
+</section>
 
 
-    <!-- ABOUT -->
+<!-- ABOUT -->
 
-    <section class="about-section" id="about">
+<section class="about" id="about">
 
-        <p class="category">A NOTE FROM THE EDITOR</p>
+    <div class="eyebrow">
+        About The Meridian
+    </div>
 
-        <h2>Why The Meridian?</h2>
+    <h2>Beyond the obvious.</h2>
 
-        <p>
-            The Meridian is a personal writing space
-            dedicated to ideas, curiosity and reflection.
+    <p>
+        The Meridian is an independent space for thought,
+        observation and intellectual curiosity.
 
-            It is where I explore philosophy, psychology,
-            human behaviour, literature, society and
-            the many questions that make life interesting.
+        A collection of essays examining the complexities
+        of being human, navigating society and understanding
+        the world around us.
 
-            Not everything here needs an answer.
-            Some things simply deserve to be thought about.
-        </p>
+        A place to question familiar ideas, challenge
+        assumptions and explore perspectives beyond
+        the obvious.
+    </p>
 
-        <p class="signature">— The Editor</p>
-
-    </section>
-
-
-    <!-- CONTACT -->
-
-    <section class="contact-section" id="contact">
-
-        <p class="category">UNTIL NEXT TIME</p>
-
-        <h2>Thank you for reading.</h2>
-
-        <p>
-            Every thought begins somewhere.
-            This is where mine find a place.
-        </p>
-
-    </section>
-
-</main>
+</section>
 
 
-<footer class="site-footer">
+<!-- CLOSING -->
 
-    <a href="index.html" class="footer-title">The Meridian.</a>
+<section class="closing">
 
-    <p>A personal journal of thoughts and observations.</p>
+    <h2>Think. Question. Understand.</h2>
 
-    <span>© 2026 THE MERIDIAN</span>
+    <p>There is always another perspective.</p>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-logo">
+        THE MERIDIAN.
+    </div>
+
+    <div>
+        INDEPENDENT THOUGHT. ENDLESS PERSPECTIVES.
+    </div>
+
+    <div>
+        © 2026 THE MERIDIAN
+    </div>
 
 </footer>
 
-<script src="script.js"></script>
-
 </body>
 </html>
+
