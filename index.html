@@ -7,463 +7,373 @@
 
     <title>The Meridian — An Independent Journal</title>
 
-    <meta name="description" content="An independent literary journal exploring identity, philosophy, society and the human experience.">
+    <meta name="description" content="The Meridian is an independent publication exploring ideas, philosophy, psychology, society and personal reflections.">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
-
-<style>
-:root {
-    --background: #f7f5ef;
-    --black: #242320;
-    --grey: #77736b;
-    --burgundy: #824b40;
-    --border: #dedbd2;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    background: var(--background);
-    color: var(--black);
-    font-family: 'DM Sans', sans-serif;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-/* NAVIGATION */
-
-header {
-    padding: 27px 8%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--border);
-}
-
-.logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 26px;
-    letter-spacing: 2px;
-}
-
-nav {
-    display: flex;
-    gap: 35px;
-}
-
-nav a {
-    font-size: 10px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-nav a:hover {
-    color: var(--burgundy);
-}
-
-/* HERO */
-
-.hero {
-    text-align: center;
-    padding: 110px 8% 100px;
-}
-
-.eyebrow {
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 4px;
-    color: var(--burgundy);
-    margin-bottom: 30px;
-}
-
-.hero h1 {
-    font-family: 'Playfair Display', serif;
-    font-weight: 400;
-    font-size: clamp(55px, 8vw, 105px);
-    line-height: 1.08;
-    letter-spacing: -3px;
-}
-
-.hero h1 em {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 400;
-}
-
-.hero p {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 23px;
-    color: var(--grey);
-    max-width: 510px;
-    line-height: 1.5;
-    margin: 30px auto 0;
-}
-
-.hero-line {
-    width: 45px;
-    height: 1px;
-    background: var(--burgundy);
-    margin: 40px auto 0;
-}
-
-/* SECTION HEADINGS */
-
-.section {
-    padding: 75px 8%;
-}
-
-.section-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 20px;
-    margin-bottom: 40px;
-}
-
-.section-heading h2 {
-    font-family: 'Playfair Display', serif;
-    font-weight: 400;
-    font-size: 30px;
-}
-
-.section-heading span {
-    color: var(--grey);
-    font-size: 10px;
-    letter-spacing: 2px;
-}
-
-/* FEATURED ESSAY */
-
-.featured-card {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    background: #eeebe3;
-}
-
-.featured-image {
-    min-height: 480px;
-    background-image: url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85');
-    background-size: cover;
-    background-position: center;
-}
-
-.featured-content {
-    padding: 65px 55px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-}
-
-.category {
-    color: var(--burgundy);
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-bottom: 25px;
-}
-
-.featured-content h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(37px, 4vw, 55px);
-    font-weight: 400;
-    line-height: 1.15;
-    margin-bottom: 25px;
-}
-
-.featured-content p {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 22px;
-    line-height: 1.55;
-    color: var(--grey);
-    margin-bottom: 35px;
-}
-
-.read-more {
-    display: inline-block;
-    font-size: 10px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    padding-bottom: 9px;
-    border-bottom: 1px solid var(--black);
-    transition: 0.3s;
-}
-
-.read-more:hover {
-    color: var(--burgundy);
-    border-color: var(--burgundy);
-    letter-spacing: 3px;
-}
-
-/* ABOUT */
-
-.about {
-    background: #eeebe3;
-    text-align: center;
-    padding: 100px 15%;
-}
-
-.about h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 45px;
-    font-weight: 400;
-    margin-bottom: 30px;
-}
-
-.about p {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 23px;
-    line-height: 1.7;
-    color: var(--grey);
-    max-width: 720px;
-    margin: auto;
-}
-
-/* CLOSING */
-
-.closing {
-    padding: 90px 8%;
-    text-align: center;
-}
-
-.closing h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 35px;
-    font-weight: 400;
-}
-
-.closing p {
-    font-family: 'Cormorant Garamond', serif;
-    color: var(--grey);
-    font-size: 21px;
-    margin-top: 15px;
-}
-
-/* FOOTER */
-
-footer {
-    border-top: 1px solid var(--border);
-    padding: 30px 8%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    color: var(--grey);
-    font-size: 9px;
-    letter-spacing: 1.5px;
-}
-
-.footer-logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 20px;
-    color: var(--black);
-}
-
-/* MOBILE */
-
-@media(max-width: 750px) {
-
-    header {
-        flex-direction: column;
-        gap: 22px;
-    }
-
-    nav {
-        gap: 20px;
-    }
-
-    .hero {
-        padding: 80px 6%;
-    }
-
-    .hero h1 {
-        letter-spacing: -2px;
-    }
-
-    .section {
-        padding: 55px 6%;
-    }
-
-    .featured-card {
-        grid-template-columns: 1fr;
-    }
-
-    .featured-image {
-        min-height: 300px;
-    }
-
-    .featured-content {
-        padding: 40px 28px;
-    }
-
-    .about {
-        padding: 75px 8%;
-    }
-
-    .about h2 {
-        font-size: 36px;
-    }
-
-    footer {
-        flex-direction: column;
-        gap: 15px;
-        text-align: center;
-    }
-}
-</style>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-<!-- HEADER -->
-
-<header>
-
-    <a href="index.html" class="logo">THE MERIDIAN.</a>
-
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="#essays">Essays</a>
-        <a href="#about">About</a>
-    </nav>
-
-</header>
-
-
-<!-- HERO -->
-
-<section class="hero">
-
-    <div class="eyebrow">
-        An Independent Literary Journal
+    <div class="topline">
+        An independent publication of ideas and reflection
     </div>
 
-    <h1>
-        A world of<br>
-        <em>thought and perspective.</em>
-    </h1>
+    <header class="site-header">
+        <div class="header-inner">
 
-    <p>
-        Essays, reflections and observations on identity,
-        society, philosophy and the human experience.
-    </p>
+            <a href="index.html">
+                <div class="brand">
+                    THE <span>MERIDIAN</span>
+                    <span class="brand-caption">
+                        A Journal of Ideas & Reflection
+                    </span>
+                </div>
+            </a>
 
-    <div class="hero-line"></div>
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="#essays">Essays</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
 
-</section>
-
-
-<!-- ESSAYS -->
-
-<section class="section" id="essays">
-
-    <div class="section-heading">
-
-        <h2>Selected Writing</h2>
-
-        <span>VOL. 01 — ESSAYS</span>
-
-    </div>
-
-
-    <article class="featured-card">
-
-        <div class="featured-image"></div>
-
-        <div class="featured-content">
-
-            <div class="category">
-                Identity · Philosophy
+            <div class="header-note">
+                For the curious mind.
             </div>
 
-            <h3>On Becoming Oneself</h3>
+        </div>
+    </header>
 
-            <p>
-                How much of who we are is truly our own?
-                An exploration of identity, social conditioning
-                and the difficult process of becoming an individual.
+
+    <main>
+
+        <!-- INTRODUCTION -->
+
+        <section class="hero container">
+
+            <p class="hero-kicker">
+                Independent thought · Vol. I
             </p>
 
-            <!-- LINK TO YOUR ESSAY -->
+            <h1>
+                THE <em>MERIDIAN</em>
+            </h1>
 
-       <a href="essays/are-we-actually-thinking.html" class="read-more">
-    Read the essay →
-</a>
+            <p class="hero-description">
+                A space for ideas, questions and reflections
+                on the world we inhabit and the minds
+                through which we understand it.
+            </p>
+
+            <p class="hero-meta">
+                Philosophy &nbsp; / &nbsp;
+                Society &nbsp; / &nbsp;
+                Psychology &nbsp; / &nbsp;
+                Culture
+            </p>
+
+        </section>
+
+
+        <!-- FEATURED ESSAY -->
+
+        <section class="container">
+
+            <div class="featured">
+
+                <img
+                    class="featured-image"
+                    src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200"
+                    alt="A quiet landscape beneath an expansive sky"
+                >
+
+                <div class="featured-content">
+
+                    <p class="eyebrow accent">
+                        Featured Essay · Society & Culture
+                    </p>
+
+                    <h2>
+                        Are We Actually Thinking?
+                    </h2>
+
+                    <p>
+                        We inherit opinions long before we learn
+                        to question them. But at what point do
+                        the thoughts we call our own truly
+                        become ours?
+                    </p>
+
+                    <div class="article-meta">
+                        8 min read &nbsp; · &nbsp; Essay 001
+                    </div>
+
+                    <a
+                        class="read-link"
+                        href="essays/are-we-actually-thinking.html"
+                    >
+                        Read the essay →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LATEST ESSAYS -->
+
+        <section class="section container" id="essays">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">The journal</p>
+                    <h2>Selected Essays</h2>
+                </div>
+
+                <p class="eyebrow">01 — 04</p>
+
+            </div>
+
+
+            <div class="essay-grid">
+
+
+                <!-- ESSAY 1 -->
+
+                <article class="essay-card">
+
+                    <a href="essays/are-we-actually-thinking.html">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=900"
+                            alt="An open notebook and writing desk"
+                        >
+
+                        <span class="category">
+                            Society & Culture
+                        </span>
+
+                        <h3>
+                            Are We Actually Thinking?
+                        </h3>
+
+                        <p>
+                            On social conditioning, inherited
+                            opinions and the importance of
+                            intellectual independence.
+                        </p>
+
+                    </a>
+
+                    <div class="article-meta">
+                        Essay 001 · 8 min read
+                    </div>
+
+                </article>
+
+
+                <!-- ESSAY 2 -->
+
+                <article class="essay-card">
+
+                    <a href="essays/becoming-oneself.html">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=900"
+                            alt="A solitary landscape at sunrise"
+                        >
+
+                        <span class="category">
+                            Personal Reflections
+                        </span>
+
+                        <h3>
+                            Becoming Oneself
+                        </h3>
+
+                        <p>
+                            On identity, self-discovery and the
+                            difficult process of becoming an
+                            individual.
+                        </p>
+
+                    </a>
+
+                    <div class="article-meta">
+                        Essay 002 · 7 min read
+                    </div>
+
+                </article>
+
+
+                <!-- ESSAY 3 -->
+
+                <article class="essay-card">
+
+                    <a href="essays/the-inheritance-of-opinion.html">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=900"
+                            alt="An old library filled with books"
+                        >
+
+                        <span class="category">
+                            Philosophy
+                        </span>
+
+                        <h3>
+                            The Inheritance of Opinion
+                        </h3>
+
+                        <p>
+                            How family, culture and society
+                            influence the beliefs we carry
+                            throughout our lives.
+                        </p>
+
+                    </a>
+
+                    <div class="article-meta">
+                        Essay 003 · 9 min read
+                    </div>
+
+                </article>
+
+
+                <!-- ESSAY 4 -->
+
+                <article class="essay-card">
+
+                    <a href="essays/the-art-of-observation.html">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900"
+                            alt="Sunlight filtering through trees"
+                        >
+
+                        <span class="category">
+                            Psychology
+                        </span>
+
+                        <h3>
+                            The Art of Observation
+                        </h3>
+
+                        <p>
+                            On paying attention to the ordinary
+                            and discovering what we overlook.
+                        </p>
+
+                    </a>
+
+                    <div class="article-meta">
+                        Essay 004 · 6 min read
+                    </div>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- QUOTE -->
+
+        <section class="quote-section">
+
+            <blockquote>
+                "The unexamined life is not worth living."
+            </blockquote>
+
+            <p>
+                A question that remains worth asking
+            </p>
+
+        </section>
+
+
+        <!-- ABOUT -->
+
+        <section class="container about-section" id="about">
+
+            <div>
+                <p class="eyebrow accent">
+                    About the publication
+                </p>
+
+                <h2>
+                    A place for thought beyond the obvious.
+                </h2>
+            </div>
+
+            <div>
+                <p>
+                    The Meridian is an independent writing
+                    project devoted to exploring the ideas
+                    that shape our understanding of ourselves
+                    and the world around us.
+                </p>
+
+                <br>
+
+                <p>
+                    Through personal essays, philosophical
+                    reflections and cultural observations,
+                    it seeks to question familiar assumptions,
+                    examine overlooked perspectives and
+                    make room for independent thought.
+                </p>
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer" id="contact">
+
+        <div class="container footer-inner">
+
+            <div>
+                <div class="footer-brand">
+                    THE MERIDIAN
+                </div>
+
+                <p class="footer-copy">
+                    An independent journal of ideas.
+                </p>
+            </div>
+
+            <div class="footer-links">
+
+                <a href="index.html">Home</a>
+
+                <a href="#essays">Essays</a>
+
+                <a href="#about">About</a>
+
+                <a href="mailto:your-email@example.com">
+                    Email
+                </a>
+
+            </div>
+
+            <p class="footer-copy">
+                © 2026 The Meridian
+            </p>
+
         </div>
 
-    </article>
-
-</section>
-
-
-<!-- ABOUT -->
-
-<section class="about" id="about">
-
-    <div class="eyebrow">
-        About The Meridian
-    </div>
-
-    <h2>Beyond the obvious.</h2>
-
-    <p>
-        The Meridian is an independent space for thought,
-        observation and intellectual curiosity.
-
-        A collection of essays examining the complexities
-        of being human, navigating society and understanding
-        the world around us.
-
-        A place to question familiar ideas, challenge
-        assumptions and explore perspectives beyond
-        the obvious.
-    </p>
-
-</section>
-
-
-<!-- CLOSING -->
-
-<section class="closing">
-
-    <h2>Think. Question. Understand.</h2>
-
-    <p>There is always another perspective.</p>
-
-</section>
-
-
-<!-- FOOTER -->
-
-<footer>
-
-    <div class="footer-logo">
-        THE MERIDIAN.
-    </div>
-
-    <div>
-        INDEPENDENT THOUGHT. ENDLESS PERSPECTIVES.
-    </div>
-
-    <div>
-        © 2026 THE MERIDIAN
-    </div>
-
-</footer>
+    </footer>
 
 </body>
 </html>
+
 
