@@ -1,38 +1,28 @@
 
 /* =========================================
    THE MERIDIAN
-   Independent Literary Journal
-   Editorial Design System
-========================================= */
+   Independent Journal of Ideas & Reflection
+   ========================================= */
 
+/* 1. FONTS AND VARIABLES */
 
-/* 01. COLOUR PALETTE */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:wght@400;500;600;700&display=swap');
 
 :root {
-    --background: #E9DFD0;
-    --paper: #F5F0E7;
-    --paper-dark: #E3D8C8;
+    --paper: #f5f1e9;
+    --paper-dark: #eae4d8;
+    --ink: #25251f;
+    --muted: #77746b;
+    --accent: #8b392d;
+    --line: #d9d1c4;
+    --white: #fffdf8;
 
-    --ink: #292723;
-    --muted: #766E64;
-
-    --burgundy: #713F3A;
-    --burgundy-light: #98645B;
-
-    --forest: #263C35;
-    --forest-light: #43594E;
-
-    --gold: #C39B65;
-    --rose: #B9A9A0;
-
-    --line: #D1C3B2;
-
-    --serif: 'EB Garamond', 'Cormorant Garamond', Georgia, serif;
+    --serif: 'EB Garamond', Georgia, serif;
+    --display: 'Playfair Display', Georgia, serif;
     --sans: 'DM Sans', Arial, sans-serif;
 }
 
-
-/* 02. RESET */
+/* 2. RESET */
 
 * {
     margin: 0;
@@ -45,12 +35,11 @@ html {
 }
 
 body {
-    background: var(--background);
+    background: var(--paper);
     color: var(--ink);
     font-family: var(--sans);
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1.7;
-    overflow-x: hidden;
 }
 
 a {
@@ -59,522 +48,577 @@ a {
 }
 
 img {
-    max-width: 100%;
     display: block;
+    max-width: 100%;
 }
 
-
-/* 03. HEADER */
-
-.site-header {
-    padding: 27px 8%;
-    background: var(--background);
-    border-bottom: 1px solid var(--line);
-    text-align: center;
+::selection {
+    background: var(--ink);
+    color: var(--paper);
 }
 
-.masthead {
-    margin-bottom: 25px;
+/* 3. GENERAL LAYOUT */
+
+.container {
+    width: min(1160px, 88%);
+    margin: auto;
 }
-
-.site-title {
-    display: inline-block;
-    font-family: var(--serif);
-    font-size: 42px;
-    font-weight: 500;
-    letter-spacing: 2px;
-    line-height: 1.2;
-    color: var(--forest);
-}
-
-.masthead p {
-    margin-top: 7px;
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 17px;
-    color: var(--muted);
-}
-
-.main-nav {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 38px;
-    padding-top: 20px;
-    border-top: 1px solid var(--line);
-}
-
-.main-nav a {
-    font-size: 10px;
-    letter-spacing: 2px;
-    font-weight: 500;
-    color: var(--ink);
-    transition: color 0.3s ease;
-}
-
-.main-nav a:hover {
-    color: var(--burgundy);
-}
-
-
-/* 04. HERO / INTRODUCTION */
-
-.hero,
-.intro {
-    padding: 115px 8% 105px;
-    text-align: center;
-    background: var(--paper);
-}
-
-.eyebrow {
-    color: var(--burgundy);
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 4px;
-    font-weight: 600;
-    margin-bottom: 25px;
-}
-
-.hero h1,
-.intro h1 {
-    font-family: var(--serif);
-    font-size: clamp(55px, 8vw, 105px);
-    line-height: 1.03;
-    font-weight: 400;
-    letter-spacing: -2px;
-    color: var(--forest);
-}
-
-.hero h1 em,
-.intro h1 em {
-    color: var(--burgundy);
-    font-weight: 400;
-}
-
-.hero p,
-.intro p {
-    max-width: 570px;
-    margin: 30px auto 0;
-    font-family: var(--serif);
-    font-size: 23px;
-    line-height: 1.55;
-    color: var(--muted);
-}
-
-.hero-line {
-    width: 55px;
-    height: 2px;
-    background: var(--gold);
-    margin: 38px auto 0;
-}
-
-
-/* 05. SECTION HEADINGS */
 
 .section {
-    padding: 85px 8%;
+    padding: 75px 0;
 }
 
 .section-heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 20px;
-    padding-bottom: 20px;
-    margin-bottom: 40px;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 14px;
+    margin-bottom: 35px;
 }
 
 .section-heading h2 {
-    font-family: var(--serif);
-    font-size: 36px;
-    font-weight: 400;
-    color: var(--forest);
-}
-
-.section-heading span {
-    color: var(--burgundy);
-    font-size: 10px;
-    letter-spacing: 2px;
-}
-
-
-/* 06. FEATURED ESSAY */
-
-.featured-card,
-.feature-card {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    background: var(--forest);
-    color: var(--paper);
-    overflow: hidden;
-}
-
-.featured-image,
-.feature-image {
-    min-height: 460px;
-    background-size: cover;
-    background-position: center;
-}
-
-.featured-content,
-.feature-content {
-    padding: 65px 55px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-}
-
-.category {
-    color: var(--gold);
-    font-size: 10px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 24px;
-}
-
-.featured-content h3,
-.feature-content h3 {
-    font-family: var(--serif);
-    font-size: clamp(38px, 4vw, 58px);
-    font-weight: 400;
-    line-height: 1.1;
-    color: var(--paper);
-    margin-bottom: 25px;
-}
-
-.featured-content p,
-.feature-content p {
-    font-family: var(--serif);
-    font-size: 22px;
-    line-height: 1.6;
-    color: #D8D0C4;
-    margin-bottom: 32px;
-}
-
-.read-more,
-.read-link {
-    color: var(--gold);
-    font-size: 10px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    padding-bottom: 9px;
-    border-bottom: 1px solid var(--gold);
-    transition: all 0.3s ease;
-}
-
-.read-more:hover,
-.read-link:hover {
-    color: white;
-    border-color: white;
-    letter-spacing: 3px;
-}
-
-
-/* 07. ABOUT SECTION */
-
-.about {
-    padding: 105px 15%;
-    background: var(--rose);
-    text-align: center;
-}
-
-.about h2 {
-    font-family: var(--serif);
-    font-size: 53px;
-    line-height: 1.15;
-    font-weight: 400;
-    color: var(--burgundy);
-    margin-bottom: 30px;
-}
-
-.about p {
-    max-width: 750px;
-    margin: auto;
-    font-family: var(--serif);
-    font-size: 23px;
-    line-height: 1.8;
-    color: #49413D;
-}
-
-
-/* 08. ESSAY PAGE */
-
-.essay-page {
-    max-width: 850px;
-    margin: auto;
-    padding: 85px 7%;
-    background: var(--paper);
-}
-
-.essay-heading {
-    text-align: center;
-    margin-bottom: 65px;
-}
-
-.essay-heading h1 {
-    font-family: var(--serif);
-    font-size: clamp(42px, 7vw, 76px);
-    font-weight: 400;
-    line-height: 1.08;
-    color: var(--forest);
-    margin: 25px 0;
-}
-
-.essay-subtitle {
-    font-family: var(--serif);
-    font-size: 23px;
-    font-style: italic;
-    color: var(--burgundy-light);
-    margin-bottom: 25px;
-}
-
-.essay-meta {
-    font-family: var(--sans);
-    font-size: 10px;
-    letter-spacing: 2px;
-    color: var(--burgundy);
-    text-transform: uppercase;
-}
-
-.essay-body h2 {
-    font-family: var(--serif);
-    font-size: 36px;
+    font-family: var(--display);
+    font-size: 30px;
     font-weight: 500;
-    color: var(--burgundy);
-    margin: 50px 0 18px;
 }
 
-.essay-body p {
-    font-family: var(--serif);
-    font-size: 22px;
-    line-height: 1.9;
-    color: #393630;
-    margin-bottom: 27px;
-    text-align: left;
-}
-
-.back-link {
-    display: inline-block;
-    margin-bottom: 45px;
-    color: var(--burgundy);
+.eyebrow {
     font-family: var(--sans);
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
     font-size: 10px;
-    letter-spacing: 2px;
-    transition: color 0.3s ease;
+    color: var(--muted);
+    font-weight: 600;
 }
 
-.back-link:hover {
-    color: var(--gold);
+.accent {
+    color: var(--accent);
 }
 
-.essay-author {
-    margin-top: 65px;
-    padding-top: 25px;
-    border-top: 1px solid var(--line);
+/* 4. TOP ANNOUNCEMENT */
+
+.topline {
+    background: var(--ink);
+    color: var(--paper);
+    text-align: center;
+    padding: 8px 15px;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+/* 5. HEADER */
+
+.site-header {
+    border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+    width: min(1160px, 88%);
+    margin: auto;
+    padding: 26px 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    font-family: var(--display);
+    font-size: 35px;
+    letter-spacing: 3px;
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+.brand span {
+    color: var(--accent);
+}
+
+.brand-caption {
+    display: block;
+    font-family: var(--sans);
+    font-size: 8px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--muted);
+    margin-top: 7px;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.main-nav a {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color .3s;
+}
+
+.main-nav a:hover {
+    color: var(--accent);
+}
+
+.header-note {
     font-family: var(--serif);
-    font-size: 18px;
+    font-size: 16px;
     font-style: italic;
     color: var(--muted);
 }
 
+/* 6. HOMEPAGE INTRODUCTION */
 
-/* 09. CLOSING SECTION */
-
-.closing,
-.note {
-    padding: 90px 8%;
+.hero {
+    padding: 90px 0 70px;
     text-align: center;
-    background: var(--paper);
+    border-bottom: 1px solid var(--line);
 }
 
-.closing h2,
-.note h2 {
-    font-family: var(--serif);
-    font-size: 43px;
+.hero-kicker {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 10px;
+    color: var(--accent);
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-family: var(--display);
     font-weight: 400;
-    color: var(--forest);
+    font-size: clamp(52px, 9vw, 105px);
+    letter-spacing: -4px;
+    line-height: 1.05;
 }
 
-.closing p,
-.note p {
+.hero h1 em {
+    font-weight: 400;
+    color: var(--accent);
+}
+
+.hero-description {
+    max-width: 530px;
+    margin: 25px auto 0;
     font-family: var(--serif);
     font-size: 22px;
-    color: var(--burgundy);
-    margin-top: 15px;
+    color: var(--muted);
+    line-height: 1.5;
 }
 
+.hero-meta {
+    margin-top: 32px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
 
-/* 10. FOOTER */
+/* 7. FEATURED ARTICLE */
 
-.site-footer,
-footer {
-    padding: 38px 8%;
-    background: var(--forest);
-    color: #D8D0C4;
+.featured {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 55px;
+    align-items: center;
+    padding: 65px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.featured-image {
+    height: 460px;
+    width: 100%;
+    object-fit: cover;
+    filter: saturate(65%);
+}
+
+.featured-content {
+    padding: 20px 0;
+}
+
+.featured-content h2 {
+    font-family: var(--display);
+    font-size: clamp(35px, 4vw, 52px);
+    line-height: 1.15;
+    font-weight: 400;
+    margin: 18px 0;
+}
+
+.featured-content p {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: var(--muted);
+    line-height: 1.55;
+}
+
+.article-meta {
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.7px;
+    font-size: 9px;
+    margin-top: 20px;
+}
+
+.read-link {
+    display: inline-block;
+    margin-top: 28px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--accent);
+    color: var(--accent);
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.read-link:hover {
+    letter-spacing: 3px;
+}
+
+/* 8. ARTICLE GRID */
+
+.essay-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.essay-card {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 25px;
+    transition: transform .3s;
+}
+
+.essay-card:hover {
+    transform: translateY(-4px);
+}
+
+.essay-card img {
+    width: 100%;
+    height: 235px;
+    object-fit: cover;
+    filter: saturate(65%);
+    margin-bottom: 20px;
+}
+
+.essay-card h3 {
+    font-family: var(--display);
+    font-size: 27px;
+    line-height: 1.2;
+    font-weight: 400;
+    margin: 12px 0;
+}
+
+.essay-card p {
+    font-family: var(--serif);
+    font-size: 17px;
+    color: var(--muted);
+    line-height: 1.45;
+}
+
+.category {
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 9px;
+}
+
+/* 9. EDITORIAL QUOTE */
+
+.quote-section {
+    background: var(--paper-dark);
+    text-align: center;
+    padding: 85px 25px;
+    margin: 20px 0;
+}
+
+.quote-section blockquote {
+    max-width: 750px;
+    margin: auto;
+    font-family: var(--display);
+    font-size: clamp(28px, 4vw, 43px);
+    line-height: 1.35;
+    font-weight: 400;
+}
+
+.quote-section p {
+    margin-top: 22px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 9px;
+    color: var(--muted);
+}
+
+/* 10. ABOUT SECTION */
+
+.about-section {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 70px;
+    padding: 75px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.about-section h2 {
+    font-family: var(--display);
+    font-size: 42px;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.about-section p {
+    font-family: var(--serif);
+    font-size: 21px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* 11. FOOTER */
+
+.site-footer {
+    padding: 45px 0;
+    margin-top: 30px;
+    border-top: 1px solid var(--line);
+}
+
+.footer-inner {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 20px;
-    flex-wrap: wrap;
+}
+
+.footer-brand {
+    font-family: var(--display);
+    font-size: 24px;
+    letter-spacing: 2px;
+}
+
+.footer-copy {
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
     font-size: 10px;
+    text-transform: uppercase;
     letter-spacing: 1px;
 }
 
-.footer-title,
-.footer-logo {
+/* 12. ESSAY PAGE */
+
+.article-header {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    padding: 95px 20px 55px;
+}
+
+.article-header h1 {
+    font-family: var(--display);
+    font-size: clamp(42px, 7vw, 75px);
+    line-height: 1.1;
+    font-weight: 400;
+    letter-spacing: -2px;
+    margin: 22px 0;
+}
+
+.article-subtitle {
+    max-width: 650px;
+    margin: auto;
     font-family: var(--serif);
-    font-size: 27px;
-    color: var(--gold);
+    font-size: 23px;
+    color: var(--muted);
+    line-height: 1.5;
 }
 
-.site-footer p {
-    color: #D8D0C4;
+.article-cover {
+    width: min(1000px, 88%);
+    height: 450px;
+    object-fit: cover;
+    margin: 0 auto 65px;
+    filter: saturate(60%);
 }
 
-
-/* 11. HOVER EFFECTS */
-
-button,
-a {
-    transition: all 0.3s ease;
+.article-body {
+    max-width: 700px;
+    width: 88%;
+    margin: 0 auto;
+    font-family: var(--serif);
+    font-size: 21px;
+    line-height: 1.9;
 }
 
-::selection {
-    background: var(--burgundy);
-    color: var(--paper);
+.article-body p {
+    margin-bottom: 28px;
 }
 
+.article-body h2 {
+    font-family: var(--display);
+    font-size: 34px;
+    font-weight: 400;
+    line-height: 1.3;
+    margin: 55px 0 20px;
+}
 
-/* 12. MOBILE RESPONSIVENESS */
+.article-body h3 {
+    font-family: var(--display);
+    font-size: 26px;
+    font-weight: 400;
+    margin: 35px 0 15px;
+}
 
-@media (max-width: 750px) {
+.article-body blockquote {
+    border-left: 2px solid var(--accent);
+    padding: 10px 0 10px 25px;
+    margin: 40px 0;
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 29px;
+    line-height: 1.4;
+    color: var(--accent);
+}
 
-    .site-header {
-        padding: 23px 6%;
-    }
+.article-body .opening {
+    font-size: 25px;
+    line-height: 1.65;
+}
 
-    .site-title {
-        font-size: 35px;
-    }
+.article-end {
+    text-align: center;
+    margin: 65px 0;
+    font-family: var(--display);
+    font-size: 30px;
+    color: var(--accent);
+}
 
-    .main-nav {
+.article-navigation {
+    max-width: 900px;
+    width: 88%;
+    margin: 70px auto;
+    padding: 25px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.article-navigation a {
+    max-width: 45%;
+}
+
+.article-navigation small {
+    display: block;
+    text-transform: uppercase;
+    font-family: var(--sans);
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+.article-navigation strong {
+    display: block;
+    font-family: var(--display);
+    font-size: 21px;
+    font-weight: 400;
+    margin-top: 7px;
+}
+
+/* 13. RESPONSIVE DESIGN */
+
+@media (max-width: 800px) {
+
+    .header-inner {
+        flex-direction: column;
         gap: 20px;
     }
 
-    .main-nav a {
-        font-size: 9px;
+    .main-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
     }
 
-    .hero,
-    .intro {
-        padding: 75px 6%;
+    .header-note {
+        display: none;
     }
 
-    .hero h1,
-    .intro h1 {
-        letter-spacing: -1px;
+    .featured {
+        grid-template-columns: 1fr;
+        gap: 25px;
     }
 
-    .hero p,
-    .intro p {
-        font-size: 20px;
+    .featured-image {
+        height: 340px;
     }
 
-    .section {
-        padding: 55px 6%;
+    .essay-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    .section-heading h2 {
-        font-size: 29px;
+    .about-section {
+        grid-template-columns: 1fr;
+        gap: 25px;
     }
 
-    .featured-card,
-    .feature-card {
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 520px) {
+
+    .container {
+        width: 90%;
+    }
+
+    .hero {
+        padding: 65px 0 50px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .hero-description {
+        font-size: 19px;
+    }
+
+    .essay-grid {
         grid-template-columns: 1fr;
     }
 
-    .featured-image,
-    .feature-image {
-        min-height: 300px;
+    .essay-card img {
+        height: 260px;
     }
 
-    .featured-content,
-    .feature-content {
-        padding: 42px 28px;
+    .article-cover {
+        height: 260px;
     }
 
-    .featured-content h3,
-    .feature-content h3 {
-        font-size: 42px;
+    .article-body {
+        font-size: 19px;
     }
 
-    .about {
-        padding: 75px 8%;
+    .article-header {
+        padding-top: 65px;
     }
 
-    .about h2 {
-        font-size: 40px;
+    .article-navigation strong {
+        font-size: 17px;
     }
 
-    .about p {
-        font-size: 20px;
-    }
-
-    .essay-page {
-        padding: 55px 7%;
-    }
-
-    .essay-body h2 {
-        font-size: 31px;
-    }
-
-    .essay-body p {
-        font-size: 20px;
-    }
-
-    .closing,
-    .note {
-        padding: 65px 6%;
-    }
-
-    .closing h2,
-    .note h2 {
-        font-size: 34px;
-    }
-
-    .site-footer,
-    footer {
-        flex-direction: column;
-        text-align: center;
-        padding: 32px 6%;
+    .footer-links {
+        flex-wrap: wrap;
+        justify-content: center;
     }
 }
 
-
-/* 13. EXTRA SMALL SCREENS */
-
-@media (max-width: 400px) {
-
-    .main-nav {
-        gap: 13px;
-    }
-
-    .main-nav a {
-        font-size: 8px;
-        letter-spacing: 1px;
-    }
-
-    .hero h1,
-    .intro h1 {
-        font-size: 49px;
-    }
-
-    .section-heading {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-}
 
